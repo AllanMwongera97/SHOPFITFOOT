@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SHOPFITFOOT - Home</title>
+
+    <!-- Website Icon (Favicon) -->
+    <link
+      rel="icon"
+      type="image/png"
+      href="/Images/Fits Tight Spots Shoe storage in the doorway.jpeg"
+    />
+
+    <!--SEO Meta-->
+    <meta
+      name="description"
+      content="Shopfitfoot offers stylish shoes including sneakers, casual wear, formal shoes, and specialty footwear. Discover comfort, quality, and the latest trends in footwear"
+    />
+    <meta
+      name="keywords"
+      content="shoes, sneakers, fashion shoes, men's shoes, women's shoes, casual shoes, formal shoes, sports shoes, leather shoes, trendy footwear, Shopfitfoot"
+    />
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background-color: #f4f4f4;
+        color: #333;
+      }
+
+      /* Top Icons Section */
+      .top-icons {
+        display: flex;
+        justify-content: center; /* Center horizontally */
+        align-items: center; /* Center vertically */
+        background-color: #222;
+        padding: 0.5rem 0;
+        gap: 1rem; /* space between icons */
+      }
+
+      .top-icons img {
+        width: 30px;
+        height: 30px;
+        cursor: pointer;
+      }
+
+      /* Navigation Bar */
+      header {
+        background-color: #333;
+        color: white;
+        padding: 1rem 0;
+      }
+
+      nav {
+        width: 90%;
+        margin: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo-section {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .logo-section img {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+      }
+
+      .logo-section h1 {
+        font-size: 1.2rem;
+        margin: 0;
+        color: #fff;
+      }
+
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 1rem;
+        margin: 0;
+        padding: 0;
+      }
+
+      nav ul li a {
+        color: white;
+        text-decoration: none;
+        padding: 0.5rem 1rem;
+        transition: background 0.3s;
+      }
+
+      nav ul li a:hover {
+        background: #555;
+        border-radius: 4px;
+      }
+
+      /* Hero Section */
+      .hero {
+        background: url("https://via.placeholder.com/1500x500") no-repeat center
+          center/cover;
+        height: 400px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-align: center;
+      }
+
+      .hero h2 {
+        font-size: 2.5rem;
+        background-color: rgba(0, 0, 0, 0.5);
+        padding: 1rem;
+        border-radius: 8px;
+      }
+
+      /* Why Choose Us Section */
+      .why-choose {
+        background: #fff;
+        padding: 2rem;
+        margin: 2rem auto;
+        width: 90%;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        text-align: center;
+      }
+
+      .why-choose h2 {
+        color: #007bff;
+        margin-bottom: 1rem;
+      }
+
+      .why-choose p {
+        font-size: 1.1rem;
+        line-height: 1.6;
+        color: #444;
+      }
+
+      /* Content Section */
+      .content {
+        width: 90%;
+        margin: 2rem auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .card {
+        background: white;
+        padding: 1rem;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        text-align: center;
+      }
+
+      .card h3,
+      .card h4,
+      .card h5,
+      .card h6 {
+        font-size: 1.4rem; /* increased font size */
+        color: #111;
+        margin-top: 0.5rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        text-transform: capitalize;
+        transition: color 0.3s ease;
+      }
+
+      .card:hover h3,
+      .card:hover h4,
+      .card:hover h5,
+      .card:hover h6 {
+        color: #007bff; /* changes color on hover for interactivity */
+      }
+
+      /* Footer */
+      footer {
+        background: #333;
+        color: white;
+        text-align: center;
+        padding: 1rem 0;
+        margin-top: 2rem;
+      }
+
+      .social-icons {
+        display: flex;
+        justify-content: center; /* Centers horizontally */
+        align-items: center; /* Centers vertically */
+        gap: 1rem; /* Space between icons */
+        margin-bottom: 1rem; /* Space below icons */
+      }
+
+      .social-icons img {
+        width: 40px;
+        height: 40px;
+      }
+
+      .contact-info {
+        margin-top: 1rem;
+        font-size: 1rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .contact-info img {
+        width: 20px;
+        height: 20px;
+      }
+
+      .hero {
+        position: relative;
+        height: 400px;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .hero-video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 0;
+        filter: brightness(70%);
+      }
+
+      /* Overlay to darken video slightly */
+      .hero-overlay {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+      }
+
+      /* Animated Text */
+      .hero-text {
+        font-size: 3rem;
+        font-weight: bold;
+        color: #fff;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        animation: fadeZoomIn 2.5s ease forwards;
+        opacity: 0;
+        text-shadow:
+          0 0 10px #007bff,
+          0 0 20px #007bff,
+          0 0 30px #00aaff;
+      }
+
+      /* Keyframes for fade and zoom animation */
+      @keyframes fadeZoomIn {
+        0% {
+          opacity: 0;
+          transform: scale(0.8);
+          filter: blur(4px);
+        }
+        50% {
+          opacity: 0.7;
+          transform: scale(1.05);
+          filter: blur(1px);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1);
+          filter: blur(0);
+        }
+      }
+
+      /* Responsive Adjustments */
+      @media (max-width: 768px) {
+        nav {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        nav ul {
+          flex-direction: column;
+          gap: 0.5rem;
+        }
+
+        .logo-section img {
+          width: 60px;
+          height: 60px;
+        }
+
+        .hero h2,
+        .hero-text {
+          font-size: 1.5rem;
+          padding: 0.5rem;
+        }
+
+        .why-choose,
+        .content {
+          width: 95%;
+          padding: 1rem;
+        }
+
+        .signup-btn {
+          width: 80%;
+          font-size: 16px;
+          padding: 12px;
+        }
+
+        footer {
+          font-size: 0.9rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .hero {
+          height: 250px;
+        }
+
+        .hero-text {
+          font-size: 1.2rem;
+        }
+
+        nav ul li a {
+          padding: 0.3rem 0.6rem;
+        }
+
+        .card img {
+          width: 60px;
+        }
+
+        .card h3,
+        .card h4,
+        .card h5,
+        .card h6 {
+          font-size: 1.1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header and Navigation -->
+    <header>
+      z
+      <nav>
+        <!-- Logo -->
+        <a href="SHOPFITFOOT.html">
+          <img
+            src="/Images/Shoe logo.jpeg"
+            alt="Website Logo"
+            width="220"
+            height="220"
+            gravity="center"
+          />
+        </a>
+
+        <h1>SHOPFITFOOT</h1>
+        <ul>
+          <li><a href="SHOPFITFOOT.html">Home</a></li>
+          <li><a href="About.html">About</a></li>
+          <li><a href="Contact.html">Contact</a></li>
+          <li><a href="Cart.html">My Cart</a></li>
+          <li><a href="Register.html">Register</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <video autoplay muted loop playsinline class="hero-video">
+        <source src="/Videos/Background.mp4" type="video/mp4" />
+      </video>
+
+      <div class="hero-overlay">
+        <h2 class="hero-text">WELCOME to SHOPFITFOOT</h2>
+      </div>
+    </section>
+
+    <!-- Why Choose Shopfitfoot -->
+    <section class="why-choose">
+      <h2>Why Choose Shopfitfoot?</h2>
+      <p>
+        At Shopfitfoot, we combine style, comfort, and quality in every pair of
+        shoes. Whether you're looking for sneakers, formal shoes, or everyday
+        fashion, we ensure the best designs at affordable prices. Your
+        satisfaction and confidence in every step are our priority.
+      </p>
+    </section>
+
+    <!-- Footwear Categories Section -->
+    <section class="content">
+      <div class="card">
+        <a href="Nike.html">
+          <img
+            src="/Images/Nike Type shoes.jpg"
+            alt="NIKE TYPE SNEAKERS"
+            style="width: 80px"
+          />
+          <h3>Nike Sneakers</h3>
+        </a>
+      </div>
+
+      <div class="card">
+        <a href="Adidas.html">
+          <img
+            src="/Images/Adidas Type Shoes.jpg"
+            alt="Adidas"
+            style="width: 80px"
+          />
+          <h3>Adidas Sneakers</h3>
+        </a>
+      </div>
+
+      <div class="card">
+        <a href="Other brands.html">
+          <img
+            src="/Images/Everyday and fashion shoes.jpeg"
+            alt="Other brand"
+            style="width: 80px"
+          />
+          <h3>Other Brand Sneakers</h3>
+        </a>
+      </div>
+
+      <div class="card">
+        <a href="Sports.html">
+          <img
+            src="/Images/Sport shoes.jpg"
+            alt="Sports shoes"
+            style="width: 80px"
+          />
+          <h3>Sports shoes</h3>
+        </a>
+      </div>
+
+      <div class="card">
+        <a href="Boots.html">
+          <img
+            src="/Images/Stylish Boots.jpg"
+            alt="Stylish Boots"
+            style="width: 80px"
+          />
+          <h4>Stylish Boots</h4>
+        </a>
+      </div>
+
+      <div class="card">
+        <a href="Men's Leather shoes.html">
+          <img
+            src="/Images/Leather shoes.jpg"
+            alt="Men's Leather Shoes"
+            style="width: 80px"
+          />
+          <h5>Men's Leather Shoes</h5>
+        </a>
+      </div>
+
+      <div class="card">
+        <a href="Women's shoes.html">
+          <img
+            src="/Images/Women Leather shoes.jpg"
+            alt="Women's Shoes"
+            style="width: 80px"
+          />
+          <h6>Women's Shoes</h6>
+        </a>
+      </div>
+    </section>
+
+    <!-- Sign Up Button -->
+    <div class="signup-container">
+      <a href="Register.html" class="signup-btn">SIGN UP</a>
+    </div>
+    <style>
+      /* Sign Up Button Styles */
+      .signup-container {
+        display: flex;
+        justify-content: center; /* center horizontally */
+        margin: 2rem 0; /* space above and below */
+      }
+
+      .signup-btn {
+        display: inline-block;
+        width: 250px; /* button width (bar look) */
+        text-align: center;
+        padding: 15px;
+        background-color: #007bff;
+        color: white;
+        text-decoration: none;
+        font-size: 18px;
+        font-weight: bold;
+        border-radius: 8px;
+        transition: background 0.3s ease;
+      }
+
+      .signup-btn:hover {
+        background-color: #0056b3;
+      }
+    </style>
+    <!-- Footer -->
+    <footer>
+      <div class="social-icons">
+        <a href="https://www.facebook.com" target="_blank">
+          <img src="/Images/Facebook.jpeg" alt="Facebook" />
+        </a>
+        <a href="https://twitter.com" target="_blank">
+          <img src="/Images/Twitter.jpeg" alt="Twitter" />
+        </a>
+        <a href="https://www.instagram.com" target="_blank">
+          <img src="/Images/Instagram.jpeg" alt="Instagram" />
+        </a>
+      </div>
+      <div class="contact-info">
+        <img src="/Images/Whatsapp logo.jpeg" alt="WhatsApp" />
+        <span>+254 701 443478</span>
+      </div>
+      &copy; 2025 My Website. All rights reserved.
+    </footer>
+  </body>
+</html>

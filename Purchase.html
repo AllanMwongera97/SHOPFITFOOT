@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Purchase - Shopfitfoot</title>
+    <link
+      rel="icon"
+      type="image/png"
+      href="/Images/Fits Tight Spots Shoe storage in the doorway.jpeg"
+    />
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+        padding: 2rem;
+        text-align: center;
+      }
+      form {
+        max-width: 500px;
+        margin: auto;
+        background: white;
+        padding: 2rem;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        text-align: left;
+      }
+      input,
+      textarea {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+      button {
+        background: #333;
+        color: white;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-top: 1rem;
+        width: 100%;
+      }
+      button:hover {
+        background: #555;
+      }
+      .payment-options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin: 1rem 0;
+      }
+      .payment-option {
+        flex: 1;
+        min-width: 120px;
+        text-align: center;
+      }
+      .payment-option img {
+        width: 70px;
+        height: auto;
+      }
+      .hidden {
+        display: none;
+      }
+
+      /* Responsive adjustments for tablets */
+      @media (max-width: 768px) {
+        body {
+          padding: 1rem;
+        }
+
+        form {
+          padding: 1.5rem;
+        }
+
+        h1 {
+          font-size: 1.8rem;
+        }
+
+        p {
+          font-size: 1rem;
+        }
+
+        .payment-options {
+          flex-direction: row;
+          justify-content: center;
+          gap: 0.8rem;
+        }
+
+        .payment-option img {
+          width: 60px;
+        }
+      }
+
+      /* Responsive adjustments for small phones */
+      @media (max-width: 480px) {
+        body {
+          padding: 0.5rem;
+        }
+
+        form {
+          padding: 1rem;
+          border-radius: 6px;
+        }
+
+        h1 {
+          font-size: 1.5rem;
+        }
+
+        p {
+          font-size: 0.95rem;
+        }
+
+        label {
+          font-size: 0.95rem;
+        }
+
+        input,
+        textarea {
+          font-size: 0.9rem;
+          padding: 8px;
+        }
+
+        button {
+          font-size: 1rem;
+          padding: 10px;
+        }
+
+        .payment-option img {
+          width: 50px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Checkout</h1>
+    <p>Fill in your details to complete your order</p>
+
+    <form>
+      <label>Name:</label>
+      <input type="text" required />
+
+      <label>Email:</label>
+      <input type="email" required />
+
+      <label>Delivery Address:</label>
+      <textarea rows="3" required></textarea>
+
+      <h3>Choose Payment Method:</h3>
+      <div class="payment-options">
+        <label class="payment-option">
+          <input
+            type="radio"
+            name="payment"
+            value="mpesa"
+            onclick="showDetails('mpesa')"
+            required
+          />
+          <img src="/Images/M Pesa Logo.jpg" alt="Mpesa" /><br />
+          Mpesa
+        </label>
+
+        <label class="payment-option">
+          <input
+            type="radio"
+            name="payment"
+            value="card"
+            onclick="showDetails('card')"
+          />
+          <img src="/Images/Visamastercard.jpg" alt="Visa/Mastercard" /><br />
+          Visa/Mastercard
+        </label>
+
+        <label class="payment-option">
+          <input
+            type="radio"
+            name="payment"
+            value="paypal"
+            onclick="showDetails('paypal')"
+          />
+          <img src="/Images/Paypal.jpg" alt="PayPal" /><br />
+          PayPal
+        </label>
+      </div>
+
+      <!-- Mpesa Fields -->
+      <div id="mpesaFields" class="hidden">
+        <label>Phone Number:</label>
+        <input type="text" placeholder="e.g. 07xx xxx xxx" />
+
+        <label>Business Paybill / Till Number:</label>
+        <input type="text" placeholder="e.g. 123456" />
+
+        <label>Mpesa PIN:</label>
+        <input type="password" placeholder="Enter Mpesa PIN" />
+      </div>
+
+      <!-- Visa / MasterCard Fields -->
+      <div id="cardFields" class="hidden">
+        <label>Card Number:</label>
+        <input type="text" placeholder="xxxx-xxxx-xxxx-xxxx" />
+
+        <label>Expiry Date:</label>
+        <input type="month" />
+
+        <label>CVV:</label>
+        <input type="password" placeholder="3-digit CVV" />
+      </div>
+
+      <!-- PayPal Fields -->
+      <div id="paypalFields" class="hidden">
+        <label>PayPal Email:</label>
+        <input type="email" placeholder="example@paypal.com" />
+      </div>
+
+      <button type="submit">Confirm Order</button>
+    </form>
+
+    <script>
+      function showDetails(method) {
+        // Hide all first
+        document.getElementById("mpesaFields").classList.add("hidden");
+        document.getElementById("cardFields").classList.add("hidden");
+        document.getElementById("paypalFields").classList.add("hidden");
+
+        // Show based on selection
+        if (method === "mpesa") {
+          document.getElementById("mpesaFields").classList.remove("hidden");
+        } else if (method === "card") {
+          document.getElementById("cardFields").classList.remove("hidden");
+        } else if (method === "paypal") {
+          document.getElementById("paypalFields").classList.remove("hidden");
+        }
+      }
+
+      // Ensure no payment details are visible on page load
+      window.onload = function () {
+        document.getElementById("mpesaFields").classList.add("hidden");
+        document.getElementById("cardFields").classList.add("hidden");
+        document.getElementById("paypalFields").classList.add("hidden");
+      };
+    </script>
+  </body>
+</html>

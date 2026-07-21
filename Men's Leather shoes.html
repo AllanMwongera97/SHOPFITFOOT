@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Men's Leather Shoes - Shopfitfoot</title>
+    <link
+      rel="icon"
+      type="image/png"
+      href="/Images/Fits Tight Spots Shoe storage in the doorway.jpeg"
+    />
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        background: #f9f9f9;
+        color: #222;
+      }
+
+      header {
+        background: #2c2c2c;
+        color: white;
+        padding: 1rem 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+      }
+      header img {
+        height: 55px;
+      }
+      header h1 {
+        margin: 0;
+        font-size: 1.8rem;
+        font-weight: bold;
+        letter-spacing: 1px;
+      }
+      header a {
+        color: #f4c542;
+        text-decoration: none;
+        font-size: 1rem;
+        transition: color 0.3s ease;
+      }
+      header a:hover {
+        color: #ffd95e;
+      }
+
+      .content {
+        width: 90%;
+        margin: 2rem auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 2rem;
+      }
+
+      .card {
+        background: white;
+        padding: 1rem;
+        border-radius: 14px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+      .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+      }
+      .card img {
+        width: 220px;
+        height: auto;
+        border-radius: 10px;
+      }
+
+      .price {
+        font-size: 1.2rem;
+        font-weight: bold;
+        margin: 0.6rem 0;
+        color: #b87333;
+      }
+
+      .btn,
+      .add-btn {
+        display: inline-block;
+        padding: 10px 20px;
+        font-size: 0.9rem;
+        margin: 5px;
+        border: none;
+        cursor: pointer;
+        border-radius: 6px;
+        transition: background 0.3s ease, transform 0.2s ease;
+      }
+      .btn {
+        background: #2c2c2c;
+        color: white;
+        text-decoration: none;
+      }
+      .btn:hover {
+        background: #444;
+        transform: scale(1.05);
+      }
+      .add-btn {
+        background: #b87333;
+        color: white;
+      }
+      .add-btn:hover {
+        background: #a05c26;
+        transform: scale(1.05);
+      }
+
+      footer {
+        background: #2c2c2c;
+        color: white;
+        text-align: center;
+        padding: 1rem;
+        margin-top: 2rem;
+        font-size: 0.9rem;
+      }
+
+      /* Toast Notification */
+      .toast {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        padding: 12px 15px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(20px);
+        transition: all 0.4s ease;
+      }
+      .toast img {
+        width: 50px;
+        height: 50px;
+        border-radius: 6px;
+      }
+      .toast.show {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="SHOPFITFOOT.html">
+        <img src="/Images/Leather shoes.jpg" alt="Leather Shoes Logo" />
+      </a>
+      <h1>Leather Shoes</h1>
+      <a href="SHOPFITFOOT.html">⬅ Back to Home</a>
+    </header>
+
+    <section class="content">
+      <div class="card">
+        <img
+          src="/Images/Classic Oxford Leather.jpg"
+          alt="Classic Oxford Leather"
+        />
+        <h3>Classic Oxford Leather</h3>
+        <p class="price">Ksh 6,500</p>
+        <a href="purchase.html?item=oxford-leather" class="btn">Buy Now</a>
+        <button
+          class="add-btn"
+          onclick="addToCart('Classic Oxford Leather', 6500, '/Images/Classic Oxford Leather.jpg')"
+        >
+          + Add to Cart
+        </button>
+      </div>
+
+      <div class="card">
+        <img src="/Images/Brown Derby Shoes.jpg" alt="Brown Derby Shoes" />
+        <h3>Brown Derby Shoes</h3>
+        <p class="price">Ksh 7,200</p>
+        <a href="purchase.html?item=derby-shoes" class="btn">Buy Now</a>
+        <button
+          class="add-btn"
+          onclick="addToCart('Brown Derby Shoes', 7200, '/Images/Brown Derby Shoes.jpg')"
+        >
+          + Add to Cart
+        </button>
+      </div>
+
+      <div class="card">
+        <img src="/Images/Leather Loafers.jpg" alt="Leather Loafers" />
+        <h3>Leather Loafers</h3>
+        <p class="price">Ksh 5,800</p>
+        <a href="purchase.html?item=leather-loafers" class="btn">Buy Now</a>
+        <button
+          class="add-btn"
+          onclick="addToCart('Leather Loafers', 5800, '/Images/Leather Loafers.jpg')"
+        >
+          + Add to Cart
+        </button>
+      </div>
+    </section>
+
+    <footer>&copy; 2025 Shopfitfoot | Leather Collection</footer>
+
+    <!-- Toast -->
+    <div id="toast" class="toast">
+      <img id="toast-img" src="" alt="" />
+      <div>
+        <p id="toast-text" style="margin: 0; font-weight: bold"></p>
+        <small>Added to cart</small>
+      </div>
+    </div>
+
+    <script>
+      function addToCart(name, price, image) {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        cart.push({ name, price, image });
+        localStorage.setItem("cart", JSON.stringify(cart));
+
+        // Toast popup
+        const toast = document.getElementById("toast");
+        document.getElementById("toast-img").src = image;
+        document.getElementById("toast-text").textContent = name;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 3000);
+      }
+    </script>
+  </body>
+</html>

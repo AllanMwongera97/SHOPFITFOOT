@@ -1,0 +1,355 @@
+{% extends 'base.html' %} {% load static %} {# ========== SEO OPTIMIZATIONS
+========== #} {% block title %}Allan Mwongera - Front-End Developer & Web
+Designer | Kelhonic Team{% endblock %} {% block meta_description %}Allan
+Mwongera is a Front-End Developer and Web Designer at Kelhonic Technology.
+Expert in web development, web design, systems, and digital marketing based in
+Nairobi, Kenya.{% endblock %} {% block og_title %}Allan Mwongera - Front-End
+Developer & Web Designer{% endblock %} {% block og_description %}Meet Allan
+Mwongera, Front-End Developer and Web Designer at Kelhonic Technology. Creating
+responsive websites, intuitive interfaces, and digital marketing solutions from
+Kenya.{% endblock %} {% block og_image %}{% static 'images/teams/allan.jpeg'
+%}{% endblock %} {% block og_url %}https://getkelhonic.com/allan{% endblock %}
+{% block canonical %}https://getkelhonic.com/team/allan-mwongera/{% endblock %}
+{% block extra_head %}
+<!-- Person Schema Markup -->
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Allan Mwongera",
+    "description": "Front-End Developer and Web Designer at Kelhonic Technology Company",
+    "url": "https://getkelhonic.com/allan",
+    "image": "https://getkelhonic.com{% static 'images/teams/allan.jpeg' %}",
+    "jobTitle": "Front-End Developer & Web Designer",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Kelhonic Technology Company",
+      "url": "https://getkelhonic.com"
+    },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "The Catholic University of Eastern Africa"
+    },
+    "knowsAbout": [
+      "Web Development",
+      "Web Design",
+      "Front-End Development",
+      "Systems Design",
+      "Digital Marketing",
+      "Responsive Design",
+      "UI Development",
+      "JavaScript Frameworks",
+      "Marketing Strategy"
+    ],
+    "hasCredential": [
+      "Bachelor's Degree in Computer Science – The Catholic University of Eastern Africa (2025)",
+      "Certified Front-End Developer – Design Academy Nairobi",
+      "Web Design Specialist – Africa Tech Institute",
+      "Digital Marketing Certificate – Tech Innovators Hub"
+    ],
+    "knowsLanguage": ["English", "Swahili"],
+    "nationality": "Kenyan",
+    "gender": "male"
+  }
+</script>
+
+<!-- Breadcrumb Schema -->
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://getkelhonic.com"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Team",
+        "item": "https://getkelhonic.com/about/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Allan Mwongera",
+        "item": "https://getkelhonic.com/allan"
+      }
+    ]
+  }
+</script>
+
+<!-- Organization Schema -->
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Kelhonic Technology Company",
+    "url": "https://getkelhonic.com",
+    "logo": "https://getkelhonic.com{% static 'images/kelhoniclogo.png' %}",
+    "employee": {
+      "@type": "Person",
+      "name": "Allan Mwongera",
+      "jobTitle": "Front-End Developer & Web Designer"
+    }
+  }
+</script>
+{% endblock %} {% block content %}
+<div
+  class="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50 py-12 px-4 sm:px-6 lg:px-8"
+>
+  <div class="max-w-4xl mx-auto">
+    <!-- Profile Header -->
+    <div class="flex flex-col md:flex-row items-center gap-8 mb-12">
+      <!-- Profile Image -->
+      <div
+        class="w-48 h-48 rounded-full overflow-hidden border-4 border-white shadow-lg"
+      >
+        <img
+          src="{% static 'images/teams/allan.jpeg' %}"
+          alt="Allan Mwongera"
+          class="w-full h-full object-cover"
+        />
+      </div>
+
+      <!-- Title Section -->
+      <div class="bg-white p-8 rounded-2xl shadow-lg flex-1">
+        <h1 class="text-4xl font-bold text-gray-800 mb-2">Allan Mwongera</h1>
+        <p class="text-lg text-blue-600 font-medium mb-4">
+          Front-End Developer
+        </p>
+        <div
+          class="w-24 h-2 bg-gradient-to-r from-blue-400 to-indigo-500 rounded-full"
+        ></div>
+      </div>
+    </div>
+
+    <!-- Introduction Section -->
+    <div class="bg-white p-8 rounded-2xl shadow-lg mb-8">
+      <p class="text-lg text-gray-700 leading-relaxed">
+        I'm Allan Mwongera, a passionate front-end developer, web designer, and
+        digital enthusiast based in Nairobi, Kenya. My journey in technology has
+        been driven by a deep curiosity for creating beautiful, functional
+        websites and systems that solve real-world problems while delivering
+        exceptional user experiences.
+      </p>
+    </div>
+
+    <!-- Education Section -->
+    <div class="bg-white p-8 rounded-2xl shadow-lg mb-8">
+      <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-6 w-6 text-blue-500 mr-2"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+          />
+        </svg>
+        Education & Certification
+      </h2>
+      <p class="text-gray-700 mb-4">
+        I graduated in 2025 with a Bachelor's Degree in Computer Science from
+        The Catholic University of Eastern Africa, where I specialized in web
+        technologies, systems design, and digital marketing strategies. My
+        academic journey equipped me with a strong foundation in both technical
+        development and the strategic thinking needed to create impactful
+        digital solutions.
+      </p>
+
+      <div class="border-l-4 border-blue-200 pl-4 ml-2">
+        <h3 class="font-medium text-gray-800 mb-2">
+          Certifications & Credentials:
+        </h3>
+        <ul class="space-y-2">
+          <li class="flex items-start">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-5 w-5 text-blue-500 mr-2 mt-0.5 flex-shrink-0"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                clip-rule="evenodd"
+              />
+            </svg>
+            <span
+              >Bachelor's Degree in Computer Science – The Catholic University
+              of Eastern Africa (2025)</span
+            >
+          </li>
+          <li class="flex items-start">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-5 w-5 text-blue-500 mr-2 mt-0.5 flex-shrink-0"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                clip-rule="evenodd"
+              />
+            </svg>
+            <span>Certified Front-End Developer </span>
+          </li>
+          <li class="flex items-start">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-5 w-5 text-blue-500 mr-2 mt-0.5 flex-shrink-0"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                clip-rule="evenodd"
+              />
+            </svg>
+            <span>Web Design Specialist</span>
+          </li>
+          <li class="flex items-start">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-5 w-5 text-blue-500 mr-2 mt-0.5 flex-shrink-0"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                clip-rule="evenodd"
+              />
+            </svg>
+            <span>Digital Marketing Certificate </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Projects Section -->
+    <div class="bg-white p-8 rounded-2xl shadow-lg mb-8">
+      <h2 class="text-xl font-bold text-gray-800 mb-6 flex items-center">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-6 w-6 text-blue-500 mr-2"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
+          />
+        </svg>
+        Projects & Collaborations
+      </h2>
+
+      <p class="text-gray-700 mb-6">
+        Throughout my career, I've had the opportunity to develop numerous
+        websites and systems while collaborating with talented teams:
+      </p>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-blue-50 p-6 rounded-lg border-l-4 border-blue-500">
+          <h3 class="font-bold text-gray-800 mb-2">
+            Kelhonic Corporate Website
+          </h3>
+          <p class="text-gray-700">
+            Led the front-end development and design of Kelhonic's main
+            corporate website, creating a responsive, modern interface that
+            showcases the company's services and portfolio.
+          </p>
+        </div>
+
+        <div class="bg-blue-50 p-6 rounded-lg border-l-4 border-blue-500">
+          <h3 class="font-bold text-gray-800 mb-2">
+            E-Commerce Platform for Local Retailers
+          </h3>
+          <p class="text-gray-700">
+            Developed a comprehensive e-commerce system for Kenyan retailers,
+            integrating payment gateways, inventory management, and marketing
+            analytics.
+          </p>
+        </div>
+
+        <div class="bg-blue-50 p-6 rounded-lg border-l-4 border-blue-500">
+          <h3 class="font-bold text-gray-800 mb-2">School Management System</h3>
+          <p class="text-gray-700">
+            Designed and built a complete school management system with student
+            records, attendance tracking, and parent communication portals.
+          </p>
+        </div>
+
+        <div class="bg-blue-50 p-6 rounded-lg border-l-4 border-blue-500">
+          <h3 class="font-bold text-gray-800 mb-2">
+            Digital Marketing Dashboard
+          </h3>
+          <p class="text-gray-700">
+            Created an analytics dashboard for marketing campaigns, helping
+            businesses track performance and optimize their digital presence.
+          </p>
+        </div>
+
+        <div class="bg-blue-50 p-6 rounded-lg border-l-4 border-blue-500">
+          <h3 class="font-bold text-gray-800 mb-2">
+            Healthcare Appointment System
+          </h3>
+          <p class="text-gray-700">
+            Developed a web-based appointment booking system for clinics,
+            featuring real-time availability and automated reminders.
+          </p>
+        </div>
+
+        <div class="bg-blue-50 p-6 rounded-lg border-l-4 border-blue-500">
+          <h3 class="font-bold text-gray-800 mb-2">
+            Portfolio Websites for Creatives
+          </h3>
+          <p class="text-gray-700">
+            Designed and developed custom portfolio websites for artists,
+            photographers, and designers across East Africa.
+          </p>
+        </div>
+      </div>
+
+      <p class="text-gray-700 mt-6">
+        My portfolio spans corporate websites, e-commerce solutions, management
+        systems, and marketing platforms — each built with a focus on
+        performance, usability, and business impact.
+      </p>
+    </div>
+
+    <!-- Vision Section -->
+    <div
+      class="bg-gradient-to-r from-blue-600 to-indigo-700 p-8 rounded-2xl shadow-lg text-white mb-8"
+    >
+      <h2 class="text-2xl font-bold mb-4">My Vision</h2>
+      <p class="leading-relaxed mb-4">
+        I believe great web development is about more than just code — it's
+        about understanding business goals, user needs, and market dynamics. At
+        Kelhonic, I'm dedicated to creating digital experiences that not only
+        look beautiful but also drive results, combining technical expertise
+        with strategic marketing insights.
+      </p>
+      <div class="bg-white text-black bg-opacity-20 p-4 rounded-lg">
+        <p class="italic font-medium">
+          "Great websites don't just happen — they're built with purpose,
+          designed with intention, and optimized for impact."
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

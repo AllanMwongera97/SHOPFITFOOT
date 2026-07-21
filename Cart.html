@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Cart - SHOPFITFOOT</title>
+    <link
+      rel="icon"
+      type="image/png"
+      href="/Images/Fits Tight Spots Shoe storage in the doorway.jpeg"
+    />
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background-color: #f4f4f4;
+        color: #333;
+      }
+
+      header {
+        background-color: #333;
+        color: white;
+        padding: 1rem 0;
+      }
+
+      nav {
+        width: 90%;
+        margin: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      nav h1 {
+        font-size: 1.5rem;
+        margin: 0;
+      }
+
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 1rem;
+        margin: 0;
+        padding: 0;
+      }
+
+      nav ul li a {
+        color: white;
+        text-decoration: none;
+        padding: 0.5rem 1rem;
+        transition: background 0.3s;
+      }
+
+      nav ul li a:hover {
+        background: #555;
+        border-radius: 4px;
+      }
+
+      .cart-container {
+        width: 90%;
+        margin: 2rem auto;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        padding: 1.5rem;
+      }
+
+      .cart-container h2 {
+        margin-top: 0;
+        color: #007bff;
+        text-align: center;
+      }
+
+      .cart-items {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+
+      .cart-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #fafafa;
+        padding: 1rem;
+        border-radius: 6px;
+        border: 1px solid #ddd;
+        flex-wrap: wrap;
+      }
+
+      .cart-item img {
+        width: 70px;
+        height: 70px;
+        border-radius: 6px;
+      }
+
+      .cart-item-details {
+        flex: 1;
+        margin-left: 1rem;
+      }
+
+      .cart-item-details h4 {
+        margin: 0;
+      }
+
+      .remove-btn,
+      .buy-btn {
+        border: none;
+        padding: 0.5rem 1rem;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background 0.3s;
+        margin-left: 0.5rem;
+      }
+
+      .remove-btn {
+        background: #dc3545;
+        color: white;
+      }
+
+      .remove-btn:hover {
+        background: #a71d2a;
+      }
+
+      .buy-btn {
+        background: #28a745;
+        color: white;
+      }
+
+      .buy-btn:hover {
+        background: #1e7e34;
+      }
+
+      .total {
+        margin-top: 1.5rem;
+        font-size: 1.2rem;
+        text-align: right;
+      }
+
+      footer {
+        background: #333;
+        color: white;
+        text-align: center;
+        padding: 1rem 0;
+        margin-top: 2rem;
+      }
+
+      /* ✅ MOBILE RESPONSIVENESS */
+      @media (max-width: 768px) {
+        nav ul {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        nav h1 {
+          font-size: 1.3rem;
+        }
+
+        .cart-container {
+          width: 95%;
+          padding: 1rem;
+        }
+
+        .cart-item {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .cart-item img {
+          margin-bottom: 0.5rem;
+        }
+
+        .cart-item-details {
+          margin-left: 0;
+        }
+
+        .remove-btn,
+        .buy-btn {
+          width: 100%;
+          margin: 0.3rem 0;
+        }
+
+        .total {
+          text-align: center;
+        }
+      }
+
+      /* For very small screens (phones <480px) */
+      @media (max-width: 480px) {
+        nav ul li a {
+          padding: 0.3rem 0.6rem;
+          font-size: 0.9rem;
+        }
+
+        .cart-item img {
+          width: 60px;
+          height: 60px;
+        }
+
+        .cart-item-details h4 {
+          font-size: 1rem;
+        }
+
+        .cart-container h2 {
+          font-size: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <header>
+      <nav>
+        <h1>SHOPFITFOOT</h1>
+        <ul>
+          <li><a href="SHOPFITFOOT.html">Home</a></li>
+          <li><a href="About.html">About</a></li>
+          <li><a href="Contact.html">Contact</a></li>
+          <li><a href="Register.html">Register</a></li>
+          <li><a href="Cart.html">My Cart</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Cart Section -->
+    <div class="cart-container">
+      <h2>My Cart</h2>
+      <div id="cart-items" class="cart-items"></div>
+      <div id="cart-total" class="total">Total: Ksh 0</div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2025 Shopfitfoot. All rights reserved.</p>
+    </footer>
+
+    <script>
+      // Load cart from localStorage
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+      const cartItemsContainer = document.getElementById("cart-items");
+      const cartTotal = document.getElementById("cart-total");
+
+      function renderCart() {
+        cartItemsContainer.innerHTML = "";
+        let total = 0;
+
+        if (cart.length === 0) {
+          cartItemsContainer.innerHTML = "<p>Your cart is empty.</p>";
+          cartTotal.textContent = "Total: Ksh 0";
+          return;
+        }
+
+        cart.forEach((item, index) => {
+          total += item.price;
+
+          const div = document.createElement("div");
+          div.classList.add("cart-item");
+
+          div.innerHTML = `
+          <img src="${item.image}" alt="${item.name}">
+          <div class="cart-item-details">
+            <h4>${item.name}</h4>
+            <p>Ksh ${item.price.toFixed(2)}</p>
+          </div>
+          <div>
+            <button class="buy-btn" onclick="buyItem(${index})">Buy</button>
+            <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+          </div>
+        `;
+          cartItemsContainer.appendChild(div);
+        });
+
+        cartTotal.textContent = "Total: Ksh " + total.toFixed(2);
+      }
+
+      function removeItem(index) {
+        cart.splice(index, 1);
+        localStorage.setItem("cart", JSON.stringify(cart));
+        renderCart();
+      }
+
+      function buyItem(index) {
+        const item = cart[index];
+        // Redirect to purchase page with item details in query string
+        window.location.href = `purchase.html?name=${encodeURIComponent(
+          item.name
+        )}&price=${item.price}&image=${encodeURIComponent(item.image)}`;
+      }
+
+      renderCart();
+    </script>
+  </body>
+</html>

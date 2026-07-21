@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us - Shopfitfoot</title>
+  <link
+    rel="icon"
+    type="image/png"
+    href="/Images/Fits Tight Spots Shoe storage in the doorway.jpeg"
+  />
+
+  <!-- About Us Section -->
+  <section id="about">
+    <div class="about-container">
+      <h2>About Us</h2>
+      <p>
+        We are a passionate team dedicated to delivering high-quality shoes. Our
+        mission is to provide exceptional value to our customers with affordable
+        prices.
+      </p>
+      <p>
+        With years of experience and a commitment to excellence, we ensure that
+        every step you take with our shoes exceeds expectations.
+      </p>
+    </div>
+  </section>
+
+  <style>
+    /* Section Background */
+    #about {
+      background: linear-gradient(135deg, #f4f9ff, #e0ecff);
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    /* Container Card Style */
+    .about-container {
+      background: white;
+      padding: 2.5rem;
+      border-radius: 16px;
+      max-width: 800px;
+      margin: auto;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .about-container:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Heading */
+    .about-container h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: #007bff;
+      font-weight: bold;
+      position: relative;
+      display: inline-block;
+    }
+
+    .about-container h2::after {
+      content: "";
+      display: block;
+      width: 60px;
+      height: 4px;
+      background: #007bff;
+      margin: 8px auto 0;
+      border-radius: 2px;
+    }
+
+    /* Paragraphs */
+    .about-container p {
+      font-size: 1.1rem;
+      color: #444;
+      line-height: 1.7;
+      margin-bottom: 1rem;
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    /* Smooth Animation */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    /* Responsive Design */
+@media (max-width: 768px) {
+  #about {
+    padding: 2rem 1rem;
+  }
+
+  .about-container {
+    padding: 1.5rem;
+  }
+
+  .about-container h2 {
+    font-size: 2rem;
+  }
+
+  .about-container p {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+}
+
+@media (max-width: 480px) {
+  #about {
+    padding: 1.5rem 1rem;
+  }
+
+  .about-container {
+    padding: 1rem;
+    border-radius: 12px;
+  }
+
+  .about-container h2 {
+    font-size: 1.6rem;
+  }
+
+  .about-container p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+}
+
+  </style>
+</html>

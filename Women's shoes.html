@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Women's Shoes - Shopfitfoot</title>
+    <link
+      rel="icon"
+      type="image/png"
+      href="/Images/Fits Tight Spots Shoe storage in the doorway.jpeg"
+    />
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        background: #f9f9f9;
+        color: #222;
+      }
+
+      header {
+        background: #2c2c2c;
+        color: white;
+        padding: 1rem 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+      }
+      header img {
+        height: 55px;
+        border-radius: 10px;
+      }
+      header h1 {
+        margin: 0;
+        font-size: 1.8rem;
+        font-weight: bold;
+        letter-spacing: 1px;
+      }
+      header a {
+        color: #f4c542;
+        text-decoration: none;
+        font-size: 1rem;
+        transition: color 0.3s ease;
+      }
+      header a:hover {
+        color: #ffd95e;
+      }
+
+      .content {
+        width: 90%;
+        margin: 2rem auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 2rem;
+      }
+
+      .card {
+        background: white;
+        padding: 1rem;
+        border-radius: 14px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+      .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+      }
+      .card img {
+        width: 220px;
+        height: auto;
+        border-radius: 10px;
+      }
+
+      h2 {
+        text-align: center;
+        margin: 2rem 0 1rem;
+        font-size: 1.8rem;
+        color: #b87333;
+      }
+
+      .price {
+        font-size: 1.2rem;
+        font-weight: bold;
+        margin: 0.6rem 0;
+        color: #b87333;
+      }
+
+      .btn,
+      .add-btn {
+        display: inline-block;
+        padding: 10px 20px;
+        font-size: 0.9rem;
+        margin: 5px;
+        border: none;
+        cursor: pointer;
+        border-radius: 6px;
+        transition: background 0.3s ease, transform 0.2s ease;
+      }
+      .btn {
+        background: #2c2c2c;
+        color: white;
+        text-decoration: none;
+      }
+      .btn:hover {
+        background: #444;
+        transform: scale(1.05);
+      }
+      .add-btn {
+        background: #b87333;
+        color: white;
+      }
+      .add-btn:hover {
+        background: #a05c26;
+        transform: scale(1.05);
+      }
+
+      footer {
+        background: #2c2c2c;
+        color: white;
+        text-align: center;
+        padding: 1rem;
+        margin-top: 2rem;
+        font-size: 0.9rem;
+      }
+
+      /* Toast Notification */
+      .toast {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        padding: 12px 15px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(20px);
+        transition: all 0.4s ease;
+      }
+      .toast img {
+        width: 50px;
+        height: 50px;
+        border-radius: 6px;
+        object-fit: cover;
+      }
+      .toast.show {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <a href="SHOPFITFOOT.html">
+        <img src="/Images/Women Leather shoes.jpg" alt="Women's shoes logo" />
+      </a>
+      <h1>Women's Shoes</h1>
+      <a href="SHOPFITFOOT.html">⬅ Back to Home</a>
+    </header>
+
+    <!-- High Heels -->
+    <h2>High Heels</h2>
+    <section class="content">
+      <div class="card">
+        <img src="/Images/Elegant Red Heels.jpeg" alt="Elegant Red Heels" />
+        <h3>Elegant Red Heels</h3>
+        <p class="price">Ksh 4,500</p>
+        <a href="purchase.html?item=red-heels" class="btn">Buy Now</a>
+        <button
+          class="add-btn"
+          onclick="addToCart('Elegant Red Heels', 4500, '/Images/Elegant Red Heels.jpeg')"
+        >
+          + Add to Cart
+        </button>
+      </div>
+
+      <div class="card">
+        <img src="/Images/Classic Nude Heels.jpeg" alt="Classic Nude Heels" />
+        <h3>Classic Nude Heels</h3>
+        <p class="price">Ksh 4,800</p>
+        <a href="purchase.html?item=nude-heels" class="btn">Buy Now</a>
+        <button
+          class="add-btn"
+          onclick="addToCart('Classic Nude Heels', 4800, '/Images/Classic Nude Heels.jpeg')"
+        >
+          + Add to Cart
+        </button>
+      </div>
+
+      <div class="card">
+        <img src="/Images/Black Luxury Heels.jpeg" alt="Black Luxury Heels" />
+        <h3>Black Luxury Heels</h3>
+        <p class="price">Ksh 6,200</p>
+        <a href="purchase.html?item=black-heels" class="btn">Buy Now</a>
+        <button
+          class="add-btn"
+          onclick="addToCart('Black Luxury Heels', 6200, '/Images/Black Luxury Heels.jpeg')"
+        >
+          + Add to Cart
+        </button>
+      </div>
+    </section>
+
+    <!-- Boots -->
+    <h2>Boots</h2>
+    <section class="content">
+      <div class="card">
+        <img src="/Images/Stylish Ankle Boots.jpeg" alt="Ankle Boots" />
+        <h3>Stylish Ankle Boots</h3>
+        <p class="price">Ksh 7,000</p>
+        <a href="purchase.html?item=ankle-boots" class="btn">Buy Now</a>
+        <button
+          class="add-btn"
+          onclick="addToCart('Stylish Ankle Boots', 7000, '/Images/Stylish Ankle Boots.jpeg')"
+        >
+          + Add to Cart
+        </button>
+      </div>
+
+      <div class="card">
+        <img src="/Images/Long Leather Boots.jpeg" alt="Long Leather Boots" />
+        <h3>Long Leather Boots</h3>
+        <p class="price">Ksh 8,500</p>
+        <a href="purchase.html?item=long-boots" class="btn">Buy Now</a>
+        <button
+          class="add-btn"
+          onclick="addToCart('Long Leather Boots', 8500, '/Images/Long Leather Boots.jpeg')"
+        >
+          + Add to Cart
+        </button>
+      </div>
+
+      <div class="card">
+        <img src="/Images/Winter Warm Boots.jpeg" alt="Winter Warm Boots" />
+        <h3>Winter Warm Boots</h3>
+        <p class="price">Ksh 7,800</p>
+        <a href="purchase.html?item=winter-boots" class="btn">Buy Now</a>
+        <button
+          class="add-btn"
+          onclick="addToCart('Winter Warm Boots', 7800, '/Images/Winter Warm Boots.jpeg')"
+        >
+          + Add to Cart
+        </button>
+      </div>
+    </section>
+
+    <!-- Flats -->
+    <h2>Flat Shoes</h2>
+    <section class="content">
+      <div class="card">
+        <img src="/Images/Casual Flats.jpeg" alt="Casual Flats" />
+        <h3>Casual Flats</h3>
+        <p class="price">Ksh 3,200</p>
+        <a href="purchase.html?item=casual-flats" class="btn">Buy Now</a>
+        <button
+          class="add-btn"
+          onclick="addToCart('Casual Flats', 3200, '/Images/Casual Flats.jpeg')"
+        >
+          + Add to Cart
+        </button>
+      </div>
+
+      <div class="card">
+        <img src="/Images/Office Flats.jpeg" alt="Office Flats" />
+        <h3>Office Flats</h3>
+        <p class="price">Ksh 3,900</p>
+        <a href="purchase.html?item=office-flats" class="btn">Buy Now</a>
+        <button
+          class="add-btn"
+          onclick="addToCart('Office Flats', 3900, '/Images/Office Flats.jpeg')"
+        >
+          + Add to Cart
+        </button>
+      </div>
+
+      <div class="card">
+        <img src="/Images/Ballet Flats.jpeg" alt="Ballet Flats" />
+        <h3>Ballet Flats</h3>
+        <p class="price">Ksh 4,100</p>
+        <a href="purchase.html?item=ballet-flats" class="btn">Buy Now</a>
+        <button
+          class="add-btn"
+          onclick="addToCart('Ballet Flats', 4100, '/Images/Ballet Flats.jpeg')"
+        >
+          + Add to Cart
+        </button>
+      </div>
+    </section>
+
+    <footer>&copy; 2025 Shopfitfoot | Women's Collection</footer>
+
+    <!-- Toast -->
+    <div id="toast" class="toast">
+      <img id="toast-img" src="" alt="" />
+      <div>
+        <p id="toast-text" style="margin: 0; font-weight: bold"></p>
+        <small>Added to cart</small>
+      </div>
+    </div>
+
+    <script>
+      function addToCart(name, price, image) {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        cart.push({ name, price, image });
+        localStorage.setItem("cart", JSON.stringify(cart));
+
+        // Show toast with correct image
+        const toast = document.getElementById("toast");
+        document.getElementById("toast-img").src = image;
+        document.getElementById("toast-text").textContent = name;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 3000);
+      }
+    </script>
+  </body>
+</html>

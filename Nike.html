@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nike Sneakers - Shopfitfoot</title>
+    <link
+      rel="icon"
+      type="image/png"
+      href="/Images/Fits Tight Spots Shoe storage in the doorway.jpeg"
+    />
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background: #f4f4f4;
+        color: #222;
+      }
+
+      header {
+        background: #333;
+        color: white;
+        padding: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      header img {
+        height: 50px;
+      }
+      header h1 {
+        margin: 0;
+        font-size: 1.5rem;
+      }
+      header a {
+        color: yellow;
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+
+      .content {
+        width: 90%;
+        margin: 2rem auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .card {
+        background: white;
+        padding: 1rem;
+        border-radius: 12px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        transition: transform 0.2s ease;
+      }
+      .card:hover {
+        transform: translateY(-5px);
+      }
+      .card img {
+        width: 200px;
+        height: auto;
+        border-radius: 8px;
+      }
+
+      .price {
+        font-size: 1.2rem;
+        font-weight: bold;
+        margin: 0.5rem 0;
+      }
+
+      .btn,
+      .add-btn {
+        display: inline-block;
+        padding: 10px 20px;
+        font-size: 0.9rem;
+        margin: 5px;
+        border: none;
+        cursor: pointer;
+        border-radius: 6px;
+        transition: background 0.3s ease;
+      }
+      .btn {
+        background: #333;
+        color: white;
+        text-decoration: none;
+      }
+      .btn:hover {
+        background: #555;
+      }
+      .add-btn {
+        background: #28a745;
+        color: white;
+      }
+      .add-btn:hover {
+        background: #218838;
+      }
+
+      footer {
+        background: #333;
+        color: white;
+        text-align: center;
+        padding: 1rem;
+        margin-top: 2rem;
+      }
+
+      /* Toast */
+      .toast {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(20px);
+        transition: all 0.4s ease;
+      }
+      .toast img {
+        width: 50px;
+        height: 50px;
+        border-radius: 6px;
+      }
+      .toast.show {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      /* Responsive Adjustments */
+      @media (max-width: 768px) {
+        header {
+          flex-direction: column;
+          text-align: center;
+          gap: 0.5rem;
+        }
+
+        header img {
+          height: 40px;
+        }
+
+        header h1 {
+          font-size: 1.2rem;
+        }
+
+        header a {
+          font-size: 0.8rem;
+        }
+
+        .content {
+          grid-template-columns: 1fr;
+          width: 95%;
+        }
+
+        .card img {
+          width: 100%;
+          height: auto;
+        }
+
+        .btn,
+        .add-btn {
+          width: 90%;
+          font-size: 1rem;
+        }
+
+        footer {
+          font-size: 0.9rem;
+          padding: 0.5rem;
+        }
+
+        .toast {
+          right: 10px;
+          bottom: 10px;
+          width: 90%;
+          max-width: 300px;
+          font-size: 0.9rem;
+        }
+
+        .toast img {
+          width: 40px;
+          height: 40px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        header h1 {
+          font-size: 1rem;
+        }
+
+        .btn,
+        .add-btn {
+          font-size: 0.9rem;
+          padding: 8px 12px;
+        }
+
+        .card h3 {
+          font-size: 1rem;
+        }
+
+        .price {
+          font-size: 1rem;
+        }
+
+        footer {
+          font-size: 0.8rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="SHOPFITFOOT.html">
+        <img src="/Images/Nike logo.jpg" alt="Nike logo" />
+      </a>
+      <h1>Nike Sneakers</h1>
+      <a href="SHOPFITFOOT.html">⬅ Back to Home</a>
+    </header>
+
+    <section class="content">
+      <div class="card">
+        <img src="/Images/Nike Type shoes.jpg" alt="Nike AirForce White" />
+        <h3>Nike AirForce White</h3>
+        <p class="price">Ksh 3,500</p>
+        <a href="purchase.html?item=nike-airforce-white" class="btn">Buy Now</a>
+        <button
+          class="add-btn"
+          onclick="addToCart('Nike AirForce White', 3500, '/Images/Nike Type shoes.jpg')"
+        >
+          + Add to Cart
+        </button>
+      </div>
+
+      <div class="card">
+        <img src="/Images/Jordan 4.jpg" alt="Jordan 4s" />
+        <h3>Jordan 4s</h3>
+        <p class="price">Ksh 4,500</p>
+        <a href="purchase.html?item=jordan-4s" class="btn">Buy Now</a>
+        <button
+          class="add-btn"
+          onclick="addToCart('Jordan 4s', 4500, '/Images/Jordan 4.jpg')"
+        >
+          + Add to Cart
+        </button>
+      </div>
+
+      <div class="card">
+        <img src="/Images/Nike Air Max Black.jpeg" alt="Nike Air Max Black" />
+        <h3>Nike Air Max Black</h3>
+        <p class="price">Ksh 5,200</p>
+        <a href="purchase.html?item=nike-airmax-black" class="btn">Buy Now</a>
+        <button
+          class="add-btn"
+          onclick="addToCart('Nike Air Max Black', 5200, '/Images/Nike Air Max Black.jpeg')"
+        >
+          + Add to Cart
+        </button>
+      </div>
+
+      <div class="card">
+        <img src="/Images/Nike Dunk Low.jpeg" alt="Nike Dunk Low" />
+        <h3>Nike Dunk Low</h3>
+        <p class="price">Ksh 4,800</p>
+        <a href="purchase.html?item=nike-dunk-low" class="btn">Buy Now</a>
+        <button
+          class="add-btn"
+          onclick="addToCart('Nike Dunk Low', 4800, '/Images/Nike Dunk Low.jpeg')"
+        >
+          + Add to Cart
+        </button>
+      </div>
+
+      <div class="card">
+        <img
+          src="/Images/Nike Air Zoom Pegasus.jpeg"
+          alt="Nike Air Zoom Pegasus"
+        />
+        <h3>Nike Air Zoom Pegasus</h3>
+        <p class="price">Ksh 6,000</p>
+        <a href="purchase.html?item=nike-air-zoom-pegasus" class="btn"
+          >Buy Now</a
+        >
+        <button
+          class="add-btn"
+          onclick="addToCart('Nike Air Zoom Pegasus', 6000, '/Images/Nike Air Zoom Pegasus.jpeg')"
+        >
+          + Add to Cart
+        </button>
+      </div>
+
+      <div class="card">
+        <img src="/Images/Nike Blazer Mid.jpeg" alt="Nike Blazer Mid" />
+        <h3>Nike Blazer Mid</h3>
+        <p class="price">Ksh 5,000</p>
+        <a href="purchase.html?item=nike-blazer-mid" class="btn">Buy Now</a>
+        <button
+          class="add-btn"
+          onclick="addToCart('Nike Blazer Mid', 5000, '/Images/Nike Blazer Mid.jpeg')"
+        >
+          + Add to Cart
+        </button>
+      </div>
+
+      <div class="card">
+        <img src="/Images/Nike React Infinity.jpeg" alt="Nike React Infinity" />
+        <h3>Nike React Infinity</h3>
+        <p class="price">Ksh 6,200</p>
+        <a href="purchase.html?item=nike-react-infinity" class="btn">Buy Now</a>
+        <button
+          class="add-btn"
+          onclick="addToCart('Nike React Infinity', 6200, '/Images/Nike React Infinity.jpeg')"
+        >
+          + Add to Cart
+        </button>
+      </div>
+
+      <div class="card">
+        <img
+          src="/Images/Nike Air Jordan 1 Retro.jpeg"
+          alt="Nike Air Jordan 1 Retro"
+        />
+        <h3>Nike Air Jordan 1 Retro</h3>
+        <p class="price">Ksh 7,000</p>
+        <a href="purchase.html?item=nike-air-jordan-1" class="btn">Buy Now</a>
+        <button
+          class="add-btn"
+          onclick="addToCart('Nike Air Jordan 1 Retro', 7000, '/Images/Nike Air Jordan 1 Retro.jpeg')"
+        >
+          + Add to Cart
+        </button>
+      </div>
+    </section>
+
+    <footer>&copy; 2025 Shopfitfoot</footer>
+
+    <!-- Toast -->
+    <div id="toast" class="toast">
+      <img id="toast-img" src="" alt="" />
+      <div>
+        <p id="toast-text" style="margin: 0; font-weight: bold"></p>
+        <small>Added to cart</small>
+      </div>
+    </div>
+
+    <script>
+      function addToCart(name, price, image) {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        cart.push({ name, price, image });
+        localStorage.setItem("cart", JSON.stringify(cart));
+
+        // Toast
+        const toast = document.getElementById("toast");
+        document.getElementById("toast-img").src = image;
+        document.getElementById("toast-text").textContent = name;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 3000);
+      }
+    </script>
+  </body>
+</html>

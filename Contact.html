@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us - Shopfitfoot</title>
+
+    <link
+      rel="icon"
+      type="image/png"
+      href="/Images/Fits Tight Spots Shoe storage in the doorway.jpeg"
+    />
+
+    <style>
+      /* Background Section */
+      #contact {
+        background: linear-gradient(135deg, #f0f7ff, #e3f2fd);
+        padding: 4rem 2rem;
+        text-align: center;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      /* Heading */
+      #contact h2 {
+        font-size: 2.5rem;
+        color: #007bff;
+        margin-bottom: 1rem;
+        position: relative;
+      }
+
+      #contact h2::after {
+        content: "";
+        display: block;
+        width: 60px;
+        height: 4px;
+        background: #007bff;
+        margin: 10px auto 0;
+        border-radius: 2px;
+      }
+
+      /* Subtitle */
+      #contact p {
+        font-size: 1.1rem;
+        color: #555;
+        margin-bottom: 2rem;
+      }
+
+      /* Form Container */
+      form {
+        max-width: 500px;
+        margin: auto;
+        background: #fff;
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        text-align: left;
+        animation: fadeInUp 1s ease;
+      }
+
+      label {
+        font-weight: bold;
+        color: #333;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0 20px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: border 0.3s, box-shadow 0.3s;
+      }
+
+      input:focus,
+      textarea:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 8px rgba(0, 123, 255, 0.3);
+        outline: none;
+      }
+
+      /* Button */
+      button {
+        background: #007bff;
+        color: #fff;
+        padding: 12px 24px;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.3s, transform 0.2s;
+        width: 100%;
+      }
+
+      button:hover {
+        background: #0056b3;
+        transform: scale(1.03);
+      }
+
+      /* Animation */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ✅ Mobile Responsiveness */
+      @media (max-width: 600px) {
+        #contact {
+          padding: 2rem 1rem;
+        }
+
+        #contact h2 {
+          font-size: 1.8rem;
+        }
+
+        #contact p {
+          font-size: 1rem;
+        }
+
+        form {
+          padding: 1.5rem;
+          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        button {
+          font-size: 0.95rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Contact Section -->
+    <section id="contact">
+      <h2>Contact Us</h2>
+      <p>
+        We would love to hear from you! Please reach out using the form below.
+      </p>
+
+      <form action="#" method="post">
+        <label for="name">Name:</label><br />
+        <input type="text" id="name" name="name" required /><br />
+
+        <label for="email">Email:</label><br />
+        <input type="email" id="email" name="email" required /><br />
+
+        <label for="message">Message:</label><br />
+        <textarea id="message" name="message" rows="4" required></textarea
+        ><br />
+
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
+  </body>
+</html>
